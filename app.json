@@ -1,78 +1,75 @@
 {
   "name": "KANGO-XMD",
-  "version": "2.4.5",
-  "description": "KANGO, the best WhatsApp Bot",
-  "logo": "https://i.imgur.com/1DkLGVk.jpeg",
-  "keywords": ["whatsapp", "bot", "md"],
-  "repository": "https://github.com/OfficialKango/KANGO-XMD-LITE",
+  "description": "KANGO-XMD WhatsApp automation bot",
+  "repository": "https://github.com/OfficialKango/KANGO-XMD-V3",
+  "keywords": [
+    "whatsapp",
+    "bot",
+    "kango-xmd"
+  ],
   "stack": "container",
-  "scripts": {
-    "start": "node index.js"
-  },
   "env": {
-    "SESSION_ID": {
-      "description": "Enter your kango session id here; must start with KANGO~",
-      "value": "",
-      "required": false
-    },
-    "BOT_NAME": {
-      "description": "Enter your bot name here",
-      "value": "Kango-Bot",
-      "required": false
-    },
     "OWNER_NUMBER": {
-      "description": "Enter your number here, starting with country code E.g 233xxxxxxxx",
-      "value": "",
-      "required": true
+      "description": "WhatsApp owner number in international digits. Required only when SESSION_ID is empty and direct pairing is used.",
+      "required": false
     },
     "OWNER_NAME": {
-      "description": "Enter your name here",
-      "value": "",
-      "required": true
+      "description": "Bot owner display name",
+      "required": false,
+      "value": "Hector Manuel"
     },
-    "STICKER_PACK_NAME": {
-      "description": "Sticker pack name",
-      "value": "Kango",
+    "BOT_NAME": {
+      "description": "Bot display name",
+      "value": "KANGO-XMD",
       "required": false
     },
-    "STICKER_AUTHOR_NAME": {
-      "description": "Sticker author name",
-      "value": "Kango",
-      "required": false
-    },
-    "HEROKU_API_KEY": {
-      "description": "Enter heroku API key here",
-      "value": "",
-      "required": false
-    },
-    "HEROKU_APP_NAME": {
-      "description": "Enter exactly the same app name you've entered above.",
-      "value": "",
+    "DB_TYPE": {
+      "description": "Heroku requires postgres because dyno storage is ephemeral.",
+      "value": "postgres",
       "required": false
     },
     "TIMEZONE": {
-      "description": "Enter your timezone here. Google or don't edit if you don't know!",
+      "description": "Timezone",
       "value": "Africa/Accra",
       "required": false
     },
-   "GITHUB_TOKEN": {
-  "description": "IMPORTANT: Follow these steps to generate your GitHub token correctly(Bot will not save settings without it!). Go to https://github.com/settings/tokens, select 'Tokens (classic)', then tap 'Generate new token' and select 'Generate new token (classic)'. Enter any note, choose 'No expiration', and under 'Select scopes', tick 'repo'. Scroll down, generate the token, and copy it. Paste it here. If using a single token for multiple bots, change the owner number to avoid settings mixups.",
-  "value": "",
-  "required": false
-}
-},
-    "buildpacks": [
-    {
-      "url": "heroku/nodejs"
+    "SESSION_ID": {
+      "description": "Existing KANGO~ or DevKANGO~ session export. Use this for non-interactive dyno deployment.",
+      "required": false
     },
-    {
-      "url": "https://github.com/DuckyTeam/heroku-buildpack-imagemagick.git"
+    "GITHUB_TOKEN": {
+      "description": "Optional GitHub integration token",
+      "required": false
     },
-    {
-      "url": "https://github.com/jonathanong/heroku-buildpack-ffmpeg-latest"
+    "KANGO_API_BASE_URL": {
+      "description": "KANGO API base URL",
+      "value": "https://api.officialkango.online/api",
+      "required": false
     },
-    {
-      "url": "https://github.com/clhuang/heroku-buildpack-webp-binaries.git"
+    "KANGO_API_KEY": {
+      "description": "Optional KANGO API key",
+      "required": false
+    },
+    "DATABASE_URL": {
+      "description": "PostgreSQL connection URL. Add the Heroku Postgres add-on; Heroku supplies this variable automatically.",
+      "required": true
+    },
+    "UPDATE_GITHUB_REPO": {
+      "description": "Accessible GitHub repository that publishes KANGO-XMD Releases (owner/repository).",
+      "value": "OfficialKango/KANGO-XMD-V3",
+      "required": false
+    },
+    "UPDATE_GITHUB_TOKEN": {
+      "description": "Optional read-only GitHub token. Required only when the release repository is private.",
+      "required": false
+    },
+    "HEROKU_API_KEY": {
+      "description": "Heroku Platform API key. Required for .update now only on buildpack-based Heroku apps; container-stack apps need an external image pipeline.",
+      "required": false
+    },
+    "HEROKU_APP_NAME": {
+      "description": "Exact Heroku app name. Required for .update now only on buildpack-based Heroku apps.",
+      "required": false
     }
-  ]
+  }
 }

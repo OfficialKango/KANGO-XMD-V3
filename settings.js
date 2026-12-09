@@ -1,88 +1,141 @@
-//-------------------[ BOT SETTINGS ]------------------// 
+// KANGO-XMD configuration
+'use strict';
 
-// @project_name : KANGO-XMD 
-// @author : Hector 
-// @telegram : http://t.me/official_kango
-// @github : OfficialKango
-// @whatsapp : +233509977126
+const fs = require('fs');
+const path = require('path');
 
-//----------------------[ KANGO-XMD ]----------------------//
+require('dotenv').config({ path: path.join(__dirname, '.env'), override: false });
 
-const fs = require('fs')
-const { color } = require('./kango/color')
-if (fs.existsSync('.env')) require('dotenv').config({ path: __dirname+'/.env' })
+const { color } = require('./kango/color');
+const env = process.env;
 
+const requestedDatabaseType = String(env.DB_TYPE || 'sqlite').trim().toLowerCase();
 
-//--------------------[ SESSION ID ]----------------------//
+const databaseAliases = { postgresql: 'postgres', mariadb: 'mysql', mongo: 'mongodb', file: 'none' };
 
-global.SESSION_ID = process.env.SESSION_ID || '' 
-//Enter your KANGO-XMD session id here; must start with KANGO~
+const databaseType = databaseAliases[requestedDatabaseType] || requestedDatabaseType;
 
-//--------------------[ BOT NAME ]----------------------//
+const databaseUrls = {
+  postgres: env.DATABASE_URL || '',
+  mysql: env.DATABASE_URL || '',
+  supabase: env.SUPABASE_DB_URL || '',
+  mongodb: env.MONGO_URI || '',
+  redis: env.REDIS_URL || ''
+};
 
-global.botname = process.env.BOT_NAME || 'KANGO-XMD' 
+const config = {
+  sessionId: env.SESSION_ID || '',
 
-//-----------------[ OWNER NUMBER ]------------------//
+  sessionDir: './session',
 
-global.ownernumber = process.env.OWNER_NUMBER || '233509977126' 
+  ownerNumber: env.OWNER_NUMBER || '',
 
-//--------------------[ SUDO ]--------------------------//
+  botName: env.BOT_NAME || 'KANGO-XMD',
 
-global.sudo = process.env.SUDO ? process.env.SUDO.split(',') : ['233509977126', '233577860202'];
-// Type additional allowed users here
-//NB: They'll be able to use every functions of the bot without restrictions.
+  ownerName: env.OWNER_NAME || 'Hector Manuel',
 
-//-----------------[ OWNER NAME ]------------------//
+  sudo: (env.SUDO || '').split(',').map(value => value.trim()).filter(Boolean),
 
-global.ownername = process.env.OWNER_NAME || 'Hector Manuel' 
+  stickerPackName: env.STICKER_PACK_NAME || 'KANGO-XMD',
 
-//------------[ STICKER PACKNAME ]-----------------//
+  stickerAuthorName: env.STICKER_AUTHOR_NAME || 'Hector',
 
-global.packname = process.env.STICKER_PACK_NAME || "KANGO-XMD" 
+  watermark: env.GL_WM || '> ©KANGO-XMD',
 
-//--------------[ COUNTRY TIMEZONE ]------------//
+  contextLink: env.PLINK || 'https://youtube.com/@official_manuel',
 
+  timezone: env.TIMEZONE || 'Africa/Accra',
 
-global.timezones = 'Africa/Accra';  // Set this to you timezone
+  port: Number(env.PORT || 3000),
 
+  githubToken: env.GITHUB_TOKEN || '',
 
+  herokuApiKey: env.HEROKU_API_KEY || '',
 
-//--------------[ STICKER AUTHOR NAME ]------------//
+  herokuAppName: env.HEROKU_APP_NAME || '',
 
-global.author = process.env.STICKER_AUTHOR_NAME || "Hector" 
+  kangoApiBaseUrl: env.KANGO_API_BASE_URL || 'https://api.officialkango.online/api',
 
-//----------------[ GITHUB DATABASE ]-----------------//
+  kangoApiKey: env.KANGO_API_KEY || '',
 
-global.dbToken = process.env.GITHUB_TOKEN || "";
+  updates: {
+    githubRepo: env.UPDATE_GITHUB_REPO || 'OfficialKango/KANGO-XMD-V3',
 
+    githubToken: env.UPDATE_GITHUB_TOKEN || env.GITHUB_TOKEN || '',
 
-//-----------------[ CONTEXT LINK ]--------------------//
+    renderApiKey: env.RENDER_API_KEY || '',
 
-global.plink = process.env.PLINK || "https://youtube.com/@official_manuel"
+    renderServiceId: env.RENDER_SERVICE_ID || '',
 
-//------------------[ WATERMARK ]--------------------//
+    railwayApiToken: env.RAILWAY_API_TOKEN || '',
 
-global.wm = process.env.GL_WM || "> ©KANGO-XMD"
+    railwayServiceId: env.RAILWAY_SERVICE_ID || '',
 
-//---------------------[ REPLIES ]-----------------------//
+    railwayEnvironmentId: env.RAILWAY_ENVIRONMENT_ID || '',
 
-global.mess = { 
-  done: '*Done*', 
-  success: '©kango-xmd', 
-  owner: `*You don't have permission to use this command!*`, 
-  group: '*This feature becomes available when you use it in a group!*', 
-  admin: '*You’ll unlock this feature with me as an admin!*', 
-  notadmin: '*This feature will work once you become an admin. A way of ensuring order!*' 
-}
+    herokuApiKey: env.HEROKU_API_KEY || '',
 
-//--------------------[ WATCHER ]-----------------------//
+    herokuAppName: env.HEROKU_APP_NAME || '',
 
-let file = require.resolve(__filename)
+    pterodactylPanelUrl: (env.PTERODACTYL_PANEL_URL || '').replace(/\/+$/, ''),
+
+    pterodactylServerId: env.PTERODACTYL_SERVER_ID || '',
+
+    pterodactylApiKey: env.PTERODACTYL_API_KEY || ''
+  },
+
+  database: {
+    type: databaseType,
+
+    url: databaseUrls[databaseType] || '',
+
+    prefix: 'kango',
+
+    sqlitePath: env.SQLITE_PATH || './data/kango-auth.db',
+
+    appSqlitePath: './data/kango-settings.db',
+
+    messageSqlitePath: './data/messages.sqlite',
+
+    fileDbPath: './data/file-database.json',
+
+    fileMessageStorePath: './data/file-message-store.json'
+  }
+};
+
+Object.freeze(config.updates);
+Object.freeze(config.database);
+Object.freeze(config);
+
+global.KANGO_CONFIG = config;
+global.SESSION_ID = config.sessionId;
+global.botname = config.botName;
+global.ownernumber = config.ownerNumber;
+global.sudo = config.sudo;
+global.ownername = config.ownerName;
+global.packname = config.stickerPackName;
+global.timezones = config.timezone;
+global.author = config.stickerAuthorName;
+global.dbToken = config.githubToken;
+global.plink = config.contextLink;
+global.wm = config.watermark;
+
+global.mess = {
+  done: '*Done*',
+  success: '©kango-xmd',
+  owner: '*You don\'t have permission to use this command!*',
+  group: '*This feature becomes available when you use it in a group!*',
+  admin: '*You’ll unlock this feature with me as an admin!*',
+  notadmin: '*This feature will work once you become an admin. A way of ensuring order!*'
+};
+
+const file = require.resolve(__filename);
+
 fs.watchFile(file, () => {
-  fs.unwatchFile(file)
-  console.log(color(`Updated '${__filename}'`, 'red'))
-  delete require.cache[file]
-  require(file)
-})
+  fs.unwatchFile(file);
+  console.log(color('Updated ' + __filename, 'red'));
+  delete require.cache[file];
+  require(file);
+});
 
-//----------------------[ KANGO-XMD ]----------------------//
+module.exports = config;
