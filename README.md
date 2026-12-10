@@ -82,8 +82,8 @@ The available commands depend on the installed version and configured services. 
 Generate a session ID using one of the pairing pages:
 
 <p align="center">
-  <a href="https://kango-pair-site-base64.onrender.com/"><img alt="First pairing website" src="https://img.shields.io/badge/OPEN%20PAIRING%20WEBSITE%201-ffcc00?style=for-the-badge"></a>
-  <a href="https://kango-pair-site-oqi8.onrender.com/pair"><img alt="Second pairing website" src="https://img.shields.io/badge/OPEN%20PAIRING%20WEBSITE%202-ffcc00?style=for-the-badge"></a>
+  <a href="https://pair.officialkango.online/"><img alt="First pairing website" src="https://img.shields.io/badge/OPEN%20PAIRING%20WEBSITE%201-ffcc00?style=for-the-badge"></a>
+  <a href="https://pair.officialkango.online"><img alt="Second pairing website" src="https://img.shields.io/badge/OPEN%20PAIRING%20WEBSITE%202-ffcc00?style=for-the-badge"></a>
 </p>
 
 1. Open a pairing website and follow its instructions.
