@@ -1,5 +1,6 @@
 const fetch = require('node-fetch'); 
 const axios = require('axios');
+const { resolveNewsletterInvite } = require('../../../lib/newsletterRaw');
 
 module.exports = [{
   command: ["newsletter"],
@@ -20,14 +21,12 @@ module.exports = [{
       let channelId = null;
       let externalInfo = null;
 
-      // METHOD 1: Get Channel ID using direct Baileys API
+      // METHOD 1: Resolve the invite with a raw WMex query.
+      // This avoids Baileys JSON.parse() on WhatsApp's Argo-encoded response.
       try {
-        const metadata = await Kango.newsletterMetadata("invite", inviteId);
-        if (metadata?.id) {
-          channelId = metadata.id;
-        }
+        channelId = await resolveNewsletterInvite(Kango, inviteId);
       } catch (error) {
-        console.log('❌ Direct API failed for ID');
+        console.log('[NEWSLETTER] Direct raw invite resolution failed:', error.message);
       }
 
       // METHOD 2: Get detailed info from external API
